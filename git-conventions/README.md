@@ -1,4 +1,4 @@
-# Git Commit Conventions
+# Git Conventions
 
 > **Ngôn ngữ / Languages**: [Tiếng Việt](#ti%E1%BA%BFng-vi%E1%BB%87t) | [English](#english)
 
@@ -20,7 +20,7 @@ Tài liệu quy tắc đầy đủ và checklist nghiệm thu nằm tại [`SKIL
 ## 🛠 Cài Đặt
 
 ```bash
-ln -s ~/Documents/Github/skills/git-commit-conventions ~/.gemini/config/skills/git-commit-conventions
+ln -s ~/Documents/Github/skills/git-conventions ~/.gemini/config/skills/git-conventions
 ```
 
 ---
@@ -41,5 +41,5 @@ The full specification and pre-commit checklist live in [`SKILL.md`](./SKILL.md)
 ## 🛠 Setup
 
 ```bash
-ln -s ~/Documents/Github/skills/git-commit-conventions ~/.gemini/config/skills/git-commit-conventions
+ln -s ~/Documents/Github/skills/git-conventions ~/.gemini/config/skills/git-conventions
 ```

@@ -12,7 +12,7 @@ Tổng hợp các bộ quy chuẩn kỹ thuật và kỹ năng (**Skills**) dàn
 | **`ui-ux-accessibility`** | [`ui-ux-accessibility/`](./ui-ux-accessibility/SKILL.md) | Universal (React, Vue, Blazor, Angular, Svelte, HTML/CSS) | Chuẩn tiếp cận Web WAI-ARIA (WCAG 2.1 AA), ảo hóa $O(1)$ DOM, Skeleton Loading, Design Tokens, Form guard, Command Palette, Deep Linking, i18n, Error Boundaries, Bảo mật XSS/CSP, Core Web Vitals. |
 | **`rfc9457-madr-standards`** | [`rfc9457-madr-standards/`](./rfc9457-madr-standards/SKILL.md) | Universal (REST APIs, Microservices, System Architecture) | Định dạng lỗi API chuẩn IETF RFC 9457 (Problem Details - thay thế RFC 7807), ghi nhận quyết định kiến trúc MADR 3.0, tài liệu kỹ thuật API và mô hình C4 cấu trúc hệ thống. |
 | **`evidence-based-engineering`** | [`evidence-based-engineering/`](./evidence-based-engineering/SKILL.md) | Universal (Mọi ngôn ngữ & nền tảng) | Quy chuẩn kỹ thuật dựa trên bằng chứng: cấm suy diễn, suy đoán, kỳ vọng; thứ tự tìm căn cứ từ repo/docs/issues và kiểm chứng bằng thực nghiệm. |
-| **`git-commit-conventions`** | [`git-commit-conventions/`](./git-commit-conventions/SKILL.md) | Universal (Git / Mọi ngôn ngữ & nền tảng) | Quy trình tạo nhánh & đồng bộ Git an toàn (`fetch`/`pull`/`commit`/`push`), chuẩn Commitizen / Conventional Commits với scope mã Jira, subject ≤ 50 ký tự và Atomic Commit. |
+| **`git-conventions`** | [`git-conventions/`](./git-conventions/SKILL.md) | Universal (Git / Mọi ngôn ngữ & nền tảng) | Quy trình tạo nhánh & đồng bộ Git an toàn (`fetch`/`pull`/`commit`/`push`), chuẩn Commitizen / Conventional Commits với scope mã Jira, subject ≤ 50 ký tự và Atomic Commit. |
 
 ---
 
@@ -28,7 +28,7 @@ ln -s "$(pwd)/dotnet-coding-conventions" ~/.gemini/config/skills/dotnet-coding-c
 ln -s "$(pwd)/ui-ux-accessibility" ~/.gemini/config/skills/ui-ux-accessibility
 ln -s "$(pwd)/rfc9457-madr-standards" ~/.gemini/config/skills/rfc9457-madr-standards
 ln -s "$(pwd)/evidence-based-engineering" ~/.gemini/config/skills/evidence-based-engineering
-ln -s "$(pwd)/git-commit-conventions" ~/.gemini/config/skills/git-commit-conventions
+ln -s "$(pwd)/git-conventions" ~/.gemini/config/skills/git-conventions
 ```
 
 ### 2. Nguyên Tắc Thiết Kế Skill

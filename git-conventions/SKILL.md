@@ -1,5 +1,5 @@
 ---
-name: git-commit-conventions
+name: git-conventions
 description: >-
   Mandatory skill for Git branching/sync workflow and authoring Git commit messages following
   Conventional Commits / Commitizen with a mandatory Jira ticket scope and atomic commit discipline.
