@@ -137,9 +137,13 @@ Mọi commit phải tuân thủ [Conventional Commits](https://www.conventionalc
    - **Vì sao 50 ký tự?** Đây là ngưỡng hiển thị trọn vẹn không bị cắt trên `git log --oneline`, `git shortlog` và danh sách commit của GitLab/GitHub (Commitizen cũng cảnh báo tại mốc này). Nếu vượt 50 ký tự, phần đuôi — thường là thông tin phân biệt commit — sẽ bị cắt mất.
    - Khi vượt 50 ký tự: **rút ngắn subject và đẩy chi tiết xuống body**, tuyệt đối không cắt bớt scope hay bỏ `type`.
 
-3. **Định dạng Body & Footer**:
-   - Cách dòng subject bằng **1 dòng trống**.
-   - Body wrap ở **100 ký tự** mỗi dòng, giải thích **vì sao** thay đổi hoặc tóm tắt các điểm chính khi subject không đủ chỗ.
+3. **Định dạng & Nội dung Body / Footer (Đọc Sau 6 Tháng Vẫn Hiểu)**:
+   - Cách dòng subject bằng **1 dòng trống**, wrap mỗi dòng **≤ 100 ký tự** để đọc gọn trên `git log` / terminal.
+   - **Bắt buộc có body** với mọi commit `feat`, `fix`, `refactor`, `perf` hoặc thay đổi logic/nhiều file (chỉ bỏ qua khi commit hiển nhiên 100% từ subject, như sửa typo comment).
+   - Trình bày đủ 3 lớp thông tin **"Why → What → Impact"** (không cần mở diff hay Jira vẫn hiểu ngay commit đã làm gì):
+     - **Why (Bối cảnh / Vấn đề gốc)**: Trước khi sửa thì hệ thống thiếu gì, lỗi ở điều kiện nào, hoặc ràng buộc nào dẫn đến thay đổi này.
+     - **What (Những gì đã làm ở mức hành vi/luồng)**: Tóm tắt cụ thể từng thay đổi về logic, endpoint, config, test... bằng động từ rõ nghĩa. **Cấm** liệt kê sáo rỗng kiểu `- Update OrderService.cs` (vì `git show --stat` đã liệt kê tên file rồi).
+     - **Impact / Notes (Tác động & đánh đổi nếu có)**: Ghi chú nếu cần migration DB, key config/env mới, đổi contract API, hoặc lưu ý rủi ro khi `git revert`.
    - Footer dùng cho tham chiếu ticket phụ (`Refs: ...`) hoặc `BREAKING CHANGE: ...` nếu có.
 
 4. **Atomic Commit — Tách riêng `refactor` và `feat`/`fix`**:
@@ -158,19 +162,32 @@ Mọi commit phải tuân thủ [Conventional Commits](https://www.conventionalc
 ```text
 feat(PH-1289): integrate MoMo AIO on EDC device
 
-- Add MoMoAIOService with create payment flow
-- Add appsettings MoMoAIO section
-- Add controller endpoint POST /momo-aio/payments
+Cửa hàng cần thanh toán MoMo AIO trực tiếp trên máy EDC thay cho luồng QR tĩnh cũ.
+
+- Add MoMoAIOService implementing create/query payment flow with HMAC-SHA256 signing
+- Expose POST /momo-aio/payments endpoint and register MoMoAIO appsettings section
+- Add unit tests covering signature verification and gateway timeout handling
+
+Impact: Requires MoMoAIO:PartnerCode and SecretKey configured per environment before deploy.
 ```
 
 ```text
 fix(FI-12345): handle null serialNumber
 
-MoMo AIO trả serialNumber = null khi thiết bị chưa đăng ký, gây NullReferenceException lúc build request.
+MoMo AIO trả serialNumber = null khi thiết bị chưa kích hoạt, gây NullReferenceException
+lúc build payload gửi sang cổng thanh toán.
+
+- Fallback serialNumber to empty string and validate device registration status before signing
+- Add regression unit test for unregistered EDC device payload
 ```
 
 ```text
 refactor(PH-1289): split MoMoAIO DTOs
+
+Các DTO request/response trước đây nằm chung một file gây khó tái sử dụng giữa API và worker.
+
+- Move CreatePaymentRequestDto, PaymentResponseDto into dedicated files matching class names
+- Preserve existing JSON property names and serialization behavior without contract changes
 ```
 
 ### ❌ SAI
@@ -181,6 +198,10 @@ feat: add momo aio            ← thiếu scope (mã Jira)
 feat(momo): add aio payment   ← scope phải là mã Jira, không phải tên feature
 FEAT(PH-1289): Add payment    ← type phải viết thường (lowercase)
 fix(PH-1289): handle null serialNumber when device is unregistered in production.  ← quá 50 ký tự và có dấu chấm cuối
+
+feat(PH-1289): integrate MoMo AIO
+- Update PaymentService.cs    ← body sáo rỗng, chỉ liệt kê tên file, 6 tháng sau đọc không hiểu đã làm gì và vì sao
+- Fix some bugs
 ```
 
 ---
@@ -193,7 +214,7 @@ fix(PH-1289): handle null serialNumber when device is unregistered in production
 - [ ] Có mã Jira ticket hợp lệ từ người dùng/ngữ cảnh (không tự bịa scope)
 - [ ] Đúng cú pháp `<type>(<JIRA-TICKET>): <description>` với `type` viết thường thuộc danh sách hợp lệ
 - [ ] Subject ≤ 50 ký tự (tính cả `type(scope): `), không chấm câu cuối; chi tiết dài đã đẩy xuống body
-- [ ] Body (nếu có) cách subject 1 dòng trống và wrap ≤ 100 ký tự mỗi dòng
+- [ ] **Body tự giải thích (Why → What → Impact)**: Cách subject 1 dòng trống, wrap ≤ 100 ký tự/dòng; nêu rõ bối cảnh/lý do, các thay đổi hành vi cụ thể (không chép lại tên file vô hồn) và tác động cấu hình/migration (nếu có) để 6 tháng sau đọc lại vẫn hiểu ngay
 - [ ] Ticket phụ (nếu có) được liệt kê ở footer `Refs: ...`
 - [ ] Commit mang tính atomic (tách riêng `refactor` khỏi `feat`/`fix`)
 - [ ] Đã kiểm tra `git status` / `git diff`: không chứa secret, code debug hoặc file build/rác

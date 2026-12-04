@@ -15,7 +15,7 @@ Tài liệu quy tắc đầy đủ và checklist nghiệm thu nằm tại [`SKIL
 - **Tên branch tự giải thích**: `<type>/<JIRA-TICKET>-<mo-ta-ngan-kebab-case>` (≤ 50–60 ký tự, mô tả rõ làm gì, không đặt theo tên người hay ngày tháng) để 6 tháng sau đọc lại vẫn hiểu ngay ngữ cảnh.
 - **Format chuẩn**: `<type>(<JIRA-TICKET>): <mô tả ngắn gọn>` (ví dụ: `feat(PH-1289): integrate MoMo AIO on EDC device`).
 - **Scope bắt buộc**: Mã Jira viết hoa; nếu thiếu mã Jira, AI bắt buộc hỏi người dùng trước khi commit.
-- **Subject ≤ 50 ký tự**: Giữ dòng tiêu đề gọn để không bị cắt trên `git log --oneline` và GitLab/GitHub; chi tiết bổ sung đẩy xuống body (wrap 100 ký tự).
+- **Subject ≤ 50 ký tự, Body tự giải thích**: Giữ dòng tiêu đề gọn để không bị cắt trên `git log --oneline`; body (wrap 100 ký tự) phải nêu rõ **Why → What → Impact** (không chép tên file sáo rỗng) để 6 tháng sau đọc lại vẫn hiểu commit đã làm gì.
 - **Atomic Commit**: Tách riêng commit `refactor(<JIRA>)` khỏi `feat(<JIRA>)` / `fix(<JIRA>)`.
 
 ## 🛠 Cài Đặt
@@ -37,7 +37,7 @@ The full specification and pre-commit checklist live in [`SKILL.md`](./SKILL.md)
 - **Self-explanatory branch naming**: `<type>/<JIRA-TICKET>-<short-kebab-description>` (≤ 50–60 chars, clear domain context, no author names or dates) so anyone understands what the branch did 6 months later.
 - **Standard format**: `<type>(<JIRA-TICKET>): <short description>` (e.g., `feat(PH-1289): integrate MoMo AIO on EDC device`).
 - **Mandatory Jira scope**: Uppercase Jira ticket ID; if missing, the agent must ask the user before committing.
-- **Subject ≤ 50 chars**: Keep the header concise for `git log --oneline` and GitLab/GitHub UIs; move extra context to the body (wrapped at 100 chars).
+- **Subject ≤ 50 chars, self-explanatory Body**: Keep the header concise for `git log --oneline` and GitLab/GitHub UIs; the body (wrapped at 100 chars) must explain **Why → What → Impact** (not just file names) so anyone understands what the commit did 6 months later.
 - **Atomic Commits**: Keep `refactor(<JIRA>)` commits separate from `feat(<JIRA>)` / `fix(<JIRA>)` commits.
 
 ## 🛠 Setup
