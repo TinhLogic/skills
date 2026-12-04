@@ -1,24 +1,59 @@
 ---
 name: git-commit-conventions
 description: >-
-  Mandatory skill for authoring Git commit messages following Conventional Commits / Commitizen
-  with a mandatory Jira ticket scope and atomic commit discipline.
+  Mandatory skill for Git branching/sync workflow and authoring Git commit messages following
+  Conventional Commits / Commitizen with a mandatory Jira ticket scope and atomic commit discipline.
   Auto-triggers whenever the prompt involves: git commit, commit message, Commitizen,
-  Conventional Commits, staging/committing changes, squash/rebase commit messages, or Jira ticket scopes.
+  Conventional Commits, staging/committing changes, squash/rebase commit messages, Jira ticket scopes,
+  create branch, new branch, git branch, git switch, git checkout, git fetch, git pull, git push.
   Tự động kích hoạt khi prompt tiếng Việt liên quan đến: commit code, viết commit message,
   tạo commit, git commit, chuẩn Commitizen, Conventional Commits, scope mã Jira,
-  tách commit refactor/feat, sửa hoặc gộp commit message.
-  Agent MUST read this SKILL.md before running git commit or drafting commit messages.
+  tách commit refactor/feat, sửa hoặc gộp commit message, tạo nhánh mới, tạo branch,
+  chuyển nhánh, fetch code, pull code, push code.
+  Agent MUST read this SKILL.md before creating a new branch, running git commit, or drafting commit messages.
 ---
 
-# Git Commit Conventions (Commitizen & Jira Scope)
+# Git Commit & Branch Workflow Conventions
 
-Quy chuẩn bắt buộc cho mọi commit message được AI Agent đề xuất hoặc thực thi qua `git commit`.
-Mục tiêu là giữ lịch sử Git sạch, dễ đọc trên `git log --oneline`, truy vết 1-1 tới Jira ticket và tách bạch rõ ràng giữa thay đổi tính năng, sửa lỗi và refactor.
+Quy chuẩn bắt buộc cho AI Agent khi **tạo nhánh mới**, **đồng bộ code (`fetch` / `pull` / `push`)** và **viết commit message** qua `git commit`.
+Mục tiêu là luôn tách nhánh từ nền mới nhất, bảo vệ thay đổi local khỏi mất mát/conflict khi đồng bộ, giữ lịch sử Git sạch trên `git log --oneline` và truy vết 1-1 tới Jira ticket.
 
 ---
 
-## 1. Cấu Trúc Chuẩn (Commitizen + Jira Scope)
+## 1. Quy Trình Đồng Bộ Git (Tạo Nhánh Mới & Commit / Push)
+
+> Nguyên tắc cốt lõi: **`git fetch` chạy lúc nào cũng an toàn** (chỉ tải dữ liệu về `origin/<branch>`, không sửa file local). Còn **`git pull` chỉ chạy trên working tree sạch** — tức là **trước khi bắt đầu code** hoặc **sau khi đã `commit`**.
+
+### 1.1. Khi có yêu cầu tạo nhánh mới
+
+1. Kiểm tra `git status` để chắc chắn working tree sạch (hoặc xác nhận rõ với người dùng nếu đang có file sửa dở cần giữ sang nhánh mới hay `git stash`).
+2. Cập nhật nhánh gốc (base branch như `main`, `develop`...) lên bản mới nhất trước khi tách nhánh:
+   ```bash
+   git switch <base-branch>
+   git fetch
+   git pull
+   ```
+3. Tạo nhánh mới từ nền vừa cập nhật:
+   ```bash
+   git switch -c <new-branch>
+   ```
+
+### 1.2. Khi có yêu cầu commit (và push) code
+
+1. **Không `git pull` trước khi commit** khi working tree đang có thay đổi chưa lưu:
+   - Nếu cần xem remote có commit mới không, chỉ dùng `git fetch` + `git log HEAD..origin/<branch> --oneline`.
+   - Không chạy `git pull` hoặc `git pull --autostash` đè lên code chưa commit để tránh Git chặn hoặc sinh conflict chồng chéo khó khôi phục trên thay đổi chưa có snapshot.
+2. **Kiểm tra & Commit trước** để chốt snapshot an toàn vào lịch sử Git:
+   - Soát `git status` và `git diff` (không dính secret, code debug, file rác).
+   - Stage và chạy `git commit` tuân thủ đúng chuẩn Commitizen + Jira scope ở Mục 2 & Mục 3.
+3. **Đồng bộ trước khi `push`** (nếu nhánh có upstream trên remote):
+   - Với commit local **chưa push** (nhánh cá nhân / feature branch): ưu tiên `git pull --rebase` để giữ lịch sử thẳng hàng, sau đó `git push`.
+   - Nếu nhánh đang có nhiều người cùng làm và không muốn viết lại lịch sử, dùng `git pull --no-rebase` (merge commit) thay cho `--rebase`.
+   - Nếu xảy ra conflict, dừng lại xử lý dứt điểm (hoặc `git rebase --abort` để quay về nguyên trạng commit vừa tạo), **tuyệt đối không force-push** trừ khi người dùng yêu cầu rõ.
+
+---
+
+## 2. Cấu Trúc Chuẩn (Commitizen + Jira Scope)
 
 Mọi commit phải tuân thủ [Conventional Commits](https://www.conventionalcommits.org/) theo format Commitizen, trong đó **scope bắt buộc là mã Jira ticket** (viết hoa, ví dụ `PH-1289`).
 
@@ -45,7 +80,7 @@ Mọi commit phải tuân thủ [Conventional Commits](https://www.conventionalc
 
 ---
 
-## 2. Quy Tắc Bắt Buộc
+## 3. Quy Tắc Bắt Buộc Cho Commit Message
 
 1. **Scope bắt buộc là mã Jira ticket (viết hoa)**:
    - Ví dụ hợp lệ: `feat(PH-1289): ...`, `fix(FI-12345): ...`.
@@ -72,7 +107,7 @@ Mọi commit phải tuân thủ [Conventional Commits](https://www.conventionalc
 
 ---
 
-## 3. Ví Dụ Chính Diện & Phản Diện
+## 4. Ví Dụ Chính Diện & Phản Diện
 
 ### ✅ ĐÚNG
 
@@ -106,8 +141,10 @@ fix(PH-1289): handle null serialNumber when device is unregistered in production
 
 ---
 
-## 📋 Checklist Trước Khi Commit
+## 📋 Checklist Trước Khi Tạo Nhánh / Commit / Push
 
+- [ ] **Tạo nhánh mới**: Đã `git fetch` + `git pull` cập nhật nhánh gốc mới nhất trước khi `git switch -c`
+- [ ] **An toàn working tree**: Không chạy `git pull` đè lên thay đổi chưa commit (chỉ `commit` xong mới `pull --rebase` trước khi `push`)
 - [ ] Có mã Jira ticket hợp lệ từ người dùng/ngữ cảnh (không tự bịa scope)
 - [ ] Đúng cú pháp `<type>(<JIRA-TICKET>): <description>` với `type` viết thường thuộc danh sách hợp lệ
 - [ ] Subject ≤ 50 ký tự (tính cả `type(scope): `), không chấm câu cuối; chi tiết dài đã đẩy xuống body
