@@ -12,6 +12,7 @@ Tài liệu quy tắc đầy đủ và checklist nghiệm thu nằm tại [`SKIL
 
 ## 🎯 Nguyên Tắc Cốt Lõi
 - **Đồng bộ & tạo nhánh an toàn**: `git fetch` + `git pull` cập nhật nhánh gốc trước khi tạo nhánh mới; khi đã sửa code thì **commit trước** để chốt snapshot rồi mới `git pull --rebase` → `git push`.
+- **Tên branch tự giải thích**: `<type>/<JIRA-TICKET>-<mo-ta-ngan-kebab-case>` (≤ 50–60 ký tự, mô tả rõ làm gì, không đặt theo tên người hay ngày tháng) để 6 tháng sau đọc lại vẫn hiểu ngay ngữ cảnh.
 - **Format chuẩn**: `<type>(<JIRA-TICKET>): <mô tả ngắn gọn>` (ví dụ: `feat(PH-1289): integrate MoMo AIO on EDC device`).
 - **Scope bắt buộc**: Mã Jira viết hoa; nếu thiếu mã Jira, AI bắt buộc hỏi người dùng trước khi commit.
 - **Subject ≤ 50 ký tự**: Giữ dòng tiêu đề gọn để không bị cắt trên `git log --oneline` và GitLab/GitHub; chi tiết bổ sung đẩy xuống body (wrap 100 ký tự).
@@ -33,6 +34,7 @@ The full specification and pre-commit checklist live in [`SKILL.md`](./SKILL.md)
 
 ## 🎯 Core Principles
 - **Safe sync & branching**: Run `git fetch` + `git pull` on the base branch before creating a new branch; when you have local changes, **commit first** to lock in a safe snapshot before running `git pull --rebase` → `git push`.
+- **Self-explanatory branch naming**: `<type>/<JIRA-TICKET>-<short-kebab-description>` (≤ 50–60 chars, clear domain context, no author names or dates) so anyone understands what the branch did 6 months later.
 - **Standard format**: `<type>(<JIRA-TICKET>): <short description>` (e.g., `feat(PH-1289): integrate MoMo AIO on EDC device`).
 - **Mandatory Jira scope**: Uppercase Jira ticket ID; if missing, the agent must ask the user before committing.
 - **Subject ≤ 50 chars**: Keep the header concise for `git log --oneline` and GitLab/GitHub UIs; move extra context to the body (wrapped at 100 chars).

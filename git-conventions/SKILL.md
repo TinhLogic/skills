@@ -5,11 +5,11 @@ description: >-
   Conventional Commits / Commitizen with a mandatory Jira ticket scope and atomic commit discipline.
   Auto-triggers whenever the prompt involves: git commit, commit message, Commitizen,
   Conventional Commits, staging/committing changes, squash/rebase commit messages, Jira ticket scopes,
-  create branch, new branch, git branch, git switch, git checkout, git fetch, git pull, git push.
+  create branch, new branch, branch naming, git branch, git switch, git checkout, git fetch, git pull, git push.
   Tự động kích hoạt khi prompt tiếng Việt liên quan đến: commit code, viết commit message,
   tạo commit, git commit, chuẩn Commitizen, Conventional Commits, scope mã Jira,
   tách commit refactor/feat, sửa hoặc gộp commit message, tạo nhánh mới, tạo branch,
-  chuyển nhánh, fetch code, pull code, push code.
+  đặt tên branch, đặt tên nhánh, chuyển nhánh, fetch code, pull code, push code.
   Agent MUST read this SKILL.md before creating a new branch, running git commit, or drafting commit messages.
 ---
 
@@ -33,9 +33,9 @@ Mục tiêu là luôn tách nhánh từ nền mới nhất, bảo vệ thay đ�
    git fetch
    git pull
    ```
-3. Tạo nhánh mới từ nền vừa cập nhật:
+3. Tạo nhánh mới từ nền vừa cập nhật theo đúng quy chuẩn đặt tên ở Mục 2:
    ```bash
-   git switch -c <new-branch>
+   git switch -c <type>/<JIRA-TICKET>-<mo-ta-kebab-case>
    ```
 
 ### 1.2. Khi có yêu cầu commit (và push) code
@@ -45,7 +45,7 @@ Mục tiêu là luôn tách nhánh từ nền mới nhất, bảo vệ thay đ�
    - Không chạy `git pull` hoặc `git pull --autostash` đè lên code chưa commit để tránh Git chặn hoặc sinh conflict chồng chéo khó khôi phục trên thay đổi chưa có snapshot.
 2. **Kiểm tra & Commit trước** để chốt snapshot an toàn vào lịch sử Git:
    - Soát `git status` và `git diff` (không dính secret, code debug, file rác).
-   - Stage và chạy `git commit` tuân thủ đúng chuẩn Commitizen + Jira scope ở Mục 2 & Mục 3.
+   - Stage và chạy `git commit` tuân thủ đúng chuẩn Commitizen + Jira scope ở Mục 3 & Mục 4.
 3. **Đồng bộ trước khi `push`** (nếu nhánh có upstream trên remote):
    - Với commit local **chưa push** (nhánh cá nhân / feature branch): ưu tiên `git pull --rebase` để giữ lịch sử thẳng hàng, sau đó `git push`.
    - Nếu nhánh đang có nhiều người cùng làm và không muốn viết lại lịch sử, dùng `git pull --no-rebase` (merge commit) thay cho `--rebase`.
@@ -53,7 +53,51 @@ Mục tiêu là luôn tách nhánh từ nền mới nhất, bảo vệ thay đ�
 
 ---
 
-## 2. Cấu Trúc Chuẩn (Commitizen + Jira Scope)
+## 2. Quy Chuẩn Đặt Tên Branch (Đọc Sau 6 Tháng Vẫn Hiểu)
+
+Mục tiêu của tên branch là **nhìn thoáng qua trong danh sách PR/Git log sau 6 tháng vẫn biết ngay ngữ cảnh**: thuộc loại công việc gì, gắn với ticket nghiệp vụ nào, và xử lý vấn đề cụ thể gì mà không cần mở diff.
+
+### Cấu trúc chuẩn
+
+```text
+<type>/<JIRA-TICKET>-<mo-ta-ngan-kebab-case>
+```
+
+- **Nhánh dài hạn (`main`, `develop`, `staging`)**: giữ nguyên tên gốc, không gắn prefix.
+- **Nhánh phát hành / vá nóng đặc thù**: dùng `hotfix/<JIRA-TICKET>-<mo-ta>` (vá lỗi khẩn cấp tách từ production) hoặc `release/v<major>.<minor>.<patch>` (nếu dự án dùng release branch).
+
+### 5 quy tắc bắt buộc khi đặt tên branch
+
+1. **`<type>/` đồng bộ với Commitizen**:
+   - Dùng `feat`, `fix`, `hotfix`, `refactor`, `docs`, `test`, `chore`, `perf` (chọn dạng ngắn `feat`/`fix` thay vì `feature`/`bugfix` để khớp 1-1 với commit `type` và tiết kiệm độ dài).
+   - Dấu `/` giúp GitHub/GitLab/Git GUI tự động gom nhóm các nhánh theo thư mục.
+2. **Mã Jira viết HOA (`<JIRA-TICKET>`)**:
+   - Ví dụ: `feat/PH-1289-momo-aio-edc-payment`.
+   - **Vì sao viết hoa phần Jira key dù phần còn lại viết thường?** Các tích hợp GitLab/GitHub ↔ Jira DVCS và Smart Commits đối chiếu issue key theo chuẩn viết hoa (`PROJ-123`); viết thường dễ làm mất liên kết tự động trên bảng Development của Jira.
+   - Nếu **không có mã Jira ticket** trong ngữ cảnh: **hỏi người dùng trước khi tạo nhánh**. Chỉ bỏ `<JIRA-TICKET>` (dùng `<type>/<mo-ta>`) nếu người dùng xác nhận công việc nội bộ không có ticket (ví dụ `docs/update-onboarding-guide`).
+3. **Mô tả ngắn tự giải thích (`<mo-ta-ngan-kebab-case>`)**:
+   - Viết bằng **tiếng Anh không dấu, chữ thường (`a-z`, `0-9`), nối bằng dấu gạch ngang đơn (`-`)**.
+   - Dùng **3–6 từ khóa cụ thể** theo mẫu `<hanh-dong>-<doi-tuong>[-<boi-canh>]` hoặc `<doi-tuong>-<van-de>` để trả lời rõ *"sửa/làm cái gì, ở đâu?"*.
+   - **Cấm** đặt tên theo tên người (`feat/tinh-payment`), ngày tháng (`fix/2026-12-04`), hoặc từ mơ hồ (`fix/PH-1289-bug`, `feat/PH-1289-update-code`, `chore/PH-1289-misc`).
+4. **An toàn ký tự & giới hạn độ dài (≤ 50–60 ký tự)**:
+   - Không dùng khoảng trắng, dấu tiếng Việt, gạch dưới `_`, dấu `--` liên tiếp, dấu `-` ở đầu/cuối, hay ký tự Git cấm (`~`, `^`, `:`, `?`, `*`, `[`, `\`, `..`).
+   - Giữ tổng độ dài tên branch **≤ 50–60 ký tự** để không bị cắt trên `git branch` / UI MR, và an toàn dưới ngưỡng **63 ký tự** (giới hạn DNS label RFC 1123 khi pipeline CI/CD dùng tên branch làm preview URL hoặc Docker/Helm tag).
+5. **1 branch = 1 mục tiêu (Atomic Scope)**:
+   - Không tái sử dụng branch cũ đã merge cho ticket mới; không nhồi nhiều ticket không liên quan vào cùng một branch.
+
+### Ví dụ đặt tên branch
+
+| ✅ Dễ hiểu sau 6 tháng | ❌ Khó hiểu / sai chuẩn | Lý do |
+| :--- | :--- | :--- |
+| `feat/PH-1289-momo-aio-edc-payment` | `feat/tinh-momo` | Đặt theo tên người, thiếu Jira, không rõ làm gì |
+| `fix/FI-12345-null-serial-number` | `fix/FI-12345-fix-bug` | Lặp từ `fix`, "bug" quá mơ hồ |
+| `hotfix/FI-12399-double-ipn-charge` | `hotfix/urgent-20261204` | Đặt theo ngày, thiếu ngữ cảnh lỗi & ticket |
+| `refactor/PH-1305-split-momo-dtos` | `refactor/clean_code_v2` | Dùng `_`, chung chung, đánh số `v2` |
+| `chore/PH-1310-upgrade-efcore-9` | `feat/ph-1310-update` | Jira key viết thường, sai `type`, mô tả mơ hồ |
+
+---
+
+## 3. Cấu Trúc Commit Chuẩn (Commitizen + Jira Scope)
 
 Mọi commit phải tuân thủ [Conventional Commits](https://www.conventionalcommits.org/) theo format Commitizen, trong đó **scope bắt buộc là mã Jira ticket** (viết hoa, ví dụ `PH-1289`).
 
@@ -80,7 +124,7 @@ Mọi commit phải tuân thủ [Conventional Commits](https://www.conventionalc
 
 ---
 
-## 3. Quy Tắc Bắt Buộc Cho Commit Message
+## 4. Quy Tắc Bắt Buộc Cho Commit Message
 
 1. **Scope bắt buộc là mã Jira ticket (viết hoa)**:
    - Ví dụ hợp lệ: `feat(PH-1289): ...`, `fix(FI-12345): ...`.
@@ -107,7 +151,7 @@ Mọi commit phải tuân thủ [Conventional Commits](https://www.conventionalc
 
 ---
 
-## 4. Ví Dụ Chính Diện & Phản Diện
+## 5. Ví Dụ Chính Diện & Phản Diện (Commit Message)
 
 ### ✅ ĐÚNG
 
@@ -144,6 +188,7 @@ fix(PH-1289): handle null serialNumber when device is unregistered in production
 ## 📋 Checklist Trước Khi Tạo Nhánh / Commit / Push
 
 - [ ] **Tạo nhánh mới**: Đã `git fetch` + `git pull` cập nhật nhánh gốc mới nhất trước khi `git switch -c`
+- [ ] **Tên nhánh chuẩn**: Đúng format `<type>/<JIRA-TICKET>-<mo-ta-kebab-case>`, Jira key viết HOA, mô tả 3–6 từ rõ ngữ cảnh (không tên người/ngày/từ mơ hồ), tổng độ dài ≤ 50–60 ký tự
 - [ ] **An toàn working tree**: Không chạy `git pull` đè lên thay đổi chưa commit (chỉ `commit` xong mới `pull --rebase` trước khi `push`)
 - [ ] Có mã Jira ticket hợp lệ từ người dùng/ngữ cảnh (không tự bịa scope)
 - [ ] Đúng cú pháp `<type>(<JIRA-TICKET>): <description>` với `type` viết thường thuộc danh sách hợp lệ
