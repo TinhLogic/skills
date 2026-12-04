@@ -35,7 +35,7 @@ Skill này áp dụng mô hình **Progressive Disclosure**: file `SKILL.md` này
 | **III & IV** | **JSON & Bất Đồng Bộ (Async)** | Rule 11 - 14 | [03-json-async.md](./references/03-json-async.md) |
 | **V** | **API Controller & Swagger** | Rule 15 - 16 | [04-api-controller.md](./references/04-api-controller.md) |
 | **VI** | **Kiến Trúc & Tích Hợp Đối Tác** | Rule 17 - 19 | [05-architecture-business.md](./references/05-architecture-business.md) |
-| **VII** | **Quy Trình Git & Build** | Rule 20 - 23 | [06-workflow-git-build.md](./references/06-workflow-git-build.md) |
+| **VII** | **Quy Trình Build & C# Hiện Đại** | Rule 21 - 23 | [06-workflow-git-build.md](./references/06-workflow-git-build.md) |
 | **VIII** | **Design Pattern & Quản Lý Độ Phức Tạp** | Rule 24 | [07-design-patterns.md](./references/07-design-patterns.md) |
 | **IX** | **Giao Diện UI & Accessibility** | Rule 25 - 28 | [08-ui-accessibility.md](./references/08-ui-accessibility.md) |
 | **X** | **Giao Dịch Cơ Sở Dữ Liệu & Toàn Vẹn ACID** | Rule 29 | [09-database-transactions.md](./references/09-database-transactions.md) |
@@ -96,8 +96,7 @@ Skill này áp dụng mô hình **Progressive Disclosure**: file `SKILL.md` này
 - HTTP API bắt buộc dùng **`IHttpClientFactory`**, không dùng RestSharp hay `new HttpClient()` thủ công (Rule 18).
 - Tích hợp đối tác: Orchestrator + Functional Pipeline + Dynamic Proxy Interceptor (Auth/Headers) + GoF Decorator (Cache, Input shaping) (Rule 19).
 
-### 6. Workflow & C# Hiện Đại ([Chi tiết](./references/06-workflow-git-build.md))
-- Commit chuẩn Commitizen: `feat(PH-1289): ...`, scope bắt buộc là mã Jira ticket (Rule 20).
+### 6. Build Workflow & C# Hiện Đại ([Chi tiết](./references/06-workflow-git-build.md))
 - Bắt buộc chạy **`dotnet build` đạt 0 lỗi** trước khi kết thúc task (Rule 21).
 - Cú pháp C# theo phiên bản: Collection Expressions `[...]`, Primary Constructors, `System.Threading.Lock`, `required` (Rule 22).
 - Thư viện .NET 8+ bật `Directory.Build.props` tập trung gom `artifacts/` (Rule 23).
@@ -208,7 +207,6 @@ Skill này áp dụng mô hình **Progressive Disclosure**: file `SKILL.md` này
 - [ ] **Architecture**: Validation input/request dùng FluentValidation riêng (AbstractValidator<T>), không validate trong Business Service (Rule 17)
 - [ ] **Architecture**: Gọi HTTP API chỉ dùng `IHttpClientFactory`, không dùng `RestSharp` hoặc thư viện bên thứ 3 (Rule 18)
 - [ ] **Architecture**: Tích hợp API đối tác mới tuân thủ đúng mô hình Orchestrator + Functional Pipeline + Decorator + Dynamic Proxy Interceptor (Rule 19)
-- [ ] **Workflow**: Commit message đúng Commitizen format, scope = mã Jira ticket, subject ≤ 50 ký tự (Rule 20)
 - [ ] **Workflow**: Chạy `dotnet build` thành công (0 errors) trước khi báo task hoàn thành (Rule 21)
 - [ ] **C# Syntax**: Ưu tiên sử dụng cú pháp mới nhất tương ứng với phiên bản C#/.NET của project (Collection Expressions `[...]`, Primary Constructor, `required`, `Lock`, `params Span<T>`) (Rule 22)
 - [ ] **Build Output**: Lib project mới target .NET 8+ đã bật output build tập trung (`ArtifactsPath`/`UseArtifactsOutput` trong `Directory.Build.props` ở root solution) (Rule 23)

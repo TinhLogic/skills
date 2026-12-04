@@ -148,7 +148,6 @@ Thêm đối tác mới giờ là **thêm file**, không sửa file đang chạy
 - **Một class một vai.** Không để một class vừa là Factory vừa là Strategy.
 - **Phụ thuộc qua abstraction**, không qua concrete class — nếu không, pattern mất toàn bộ giá trị thay thế được.
 - **Không chồng pattern để cho sang.** Mỗi lớp abstraction thêm vào là một lớp người đọc phải lần qua khi debug. Chỉ thêm khi nó xoá được một ngưỡng ở 24.1.
-- **Refactor sang pattern phải là commit riêng** (`refactor(<JIRA>): ...`), tách khỏi commit thêm tính năng (Rule 20 §6). Hai việc trộn một commit thì không review được và không revert riêng được.
 - **Refactor không được đổi hành vi.** Chưa có test bao phủ vùng sắp refactor thì viết test trước, hoặc báo rõ trong phần tổng kết là chưa verify được.
 
 ### 24.5. Ràng buộc SOLID của pattern
@@ -261,6 +260,5 @@ Provider không hỗ trợ một nghiệp vụ thì **không đăng ký** strate
 - [ ] Viết được một bộ assertion dùng chung cho mọi implementation, không cần `if` theo kiểu cụ thể (24.5c)
 - [ ] Validate vẫn nằm ở FluentValidation, không chuyển vào Strategy/Decorator (Rule 17)
 - [ ] Hành vi không đổi, hoặc đã nêu rõ phần chưa verify được
-- [ ] Commit refactor tách riêng khỏi commit feature (Rule 20)
 - [ ] `dotnet build` → 0 errors (Rule 21)
 

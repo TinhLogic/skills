@@ -1,0 +1,43 @@
+# Git Commit Conventions
+
+> **Ngôn ngữ / Languages**: [Tiếng Việt](#ti%E1%BA%BFng-vi%E1%BB%87t) | [English](#english)
+
+---
+
+# Tiếng Việt
+
+Bộ quy chuẩn viết Git commit message thống nhất theo **Conventional Commits / Commitizen**, sử dụng **scope bắt buộc là mã Jira ticket** và nguyên tắc **Atomic Commit**.
+
+Tài liệu quy tắc đầy đủ và checklist nghiệm thu nằm tại [`SKILL.md`](./SKILL.md).
+
+## 🎯 Nguyên Tắc Cốt Lõi
+- **Format chuẩn**: `<type>(<JIRA-TICKET>): <mô tả ngắn gọn>` (ví dụ: `feat(PH-1289): integrate MoMo AIO on EDC device`).
+- **Scope bắt buộc**: Mã Jira viết hoa; nếu thiếu mã Jira, AI bắt buộc hỏi người dùng trước khi commit.
+- **Subject ≤ 50 ký tự**: Giữ dòng tiêu đề gọn để không bị cắt trên `git log --oneline` và GitLab/GitHub; chi tiết bổ sung đẩy xuống body (wrap 100 ký tự).
+- **Atomic Commit**: Tách riêng commit `refactor(<JIRA>)` khỏi `feat(<JIRA>)` / `fix(<JIRA>)`.
+
+## 🛠 Cài Đặt
+
+```bash
+ln -s ~/Documents/Github/skills/git-commit-conventions ~/.gemini/config/skills/git-commit-conventions
+```
+
+---
+
+# English
+
+Mandatory Git commit message standards following **Conventional Commits / Commitizen** with a **required Jira ticket scope** and **Atomic Commit** discipline.
+
+The full specification and pre-commit checklist live in [`SKILL.md`](./SKILL.md).
+
+## 🎯 Core Principles
+- **Standard format**: `<type>(<JIRA-TICKET>): <short description>` (e.g., `feat(PH-1289): integrate MoMo AIO on EDC device`).
+- **Mandatory Jira scope**: Uppercase Jira ticket ID; if missing, the agent must ask the user before committing.
+- **Subject ≤ 50 chars**: Keep the header concise for `git log --oneline` and GitLab/GitHub UIs; move extra context to the body (wrapped at 100 chars).
+- **Atomic Commits**: Keep `refactor(<JIRA>)` commits separate from `feat(<JIRA>)` / `fix(<JIRA>)` commits.
+
+## 🛠 Setup
+
+```bash
+ln -s ~/Documents/Github/skills/git-commit-conventions ~/.gemini/config/skills/git-commit-conventions
+```

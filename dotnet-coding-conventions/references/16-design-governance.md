@@ -161,7 +161,6 @@ public sealed class Order
 1. MR nhỏ, **một mục đích**. Refactor tách khỏi thay đổi hành vi.
 2. CI xanh (Rule 36.4) trước khi yêu cầu review.
 3. Tự review diff trước khi gửi: không còn code debug, `Console.WriteLine`, secret, file rác (`.DS_Store`, `bin/`, `obj/`).
-4. Commit theo Rule 20.
 
 ---
 

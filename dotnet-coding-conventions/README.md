@@ -28,7 +28,7 @@ Bộ quy chuẩn lập trình bắt buộc dành cho mọi mã nguồn C# / .NET
 | **III & IV** | **JSON & Bất Đồng Bộ (Async)** | Rule 11 - 14 | [`03-json-async.md`](./references/03-json-async.md) |
 | **V** | **API Controller & Swagger** | Rule 15 - 16 | [`04-api-controller.md`](./references/04-api-controller.md) |
 | **VI** | **Kiến Trúc & Tích Hợp Đối Tác** | Rule 17 - 19 | [`05-architecture-business.md`](./references/05-architecture-business.md) |
-| **VII** | **Quy Trình Git & Build** | Rule 20 - 23 | [`06-workflow-git-build.md`](./references/06-workflow-git-build.md) |
+| **VII** | **Quy Trình Build & C# Hiện Đại** | Rule 21 - 23 | [`06-workflow-git-build.md`](./references/06-workflow-git-build.md) |
 | **VIII** | **Design Pattern & Quản Lý Độ Phức Tạp** | Rule 24 | [`07-design-patterns.md`](./references/07-design-patterns.md) |
 | **IX** | **Giao Diện UI & Accessibility** | Rule 25 - 28 | [`08-ui-accessibility.md`](./references/08-ui-accessibility.md) |
 | **X** | **Giao Dịch Cơ Sở Dữ Liệu & Toàn Vẹn ACID** | Rule 29 | [`09-database-transactions.md`](./references/09-database-transactions.md) |
@@ -159,7 +159,7 @@ Mandatory enterprise coding standards and guidelines for all C# / .NET, ASP.NET 
 | **III & IV** | **JSON & Asynchronous Programming** | Rule 11 - 14 | [`03-json-async.md`](./references/03-json-async.md) |
 | **V** | **API Controller & Swagger** | Rule 15 - 16 | [`04-api-controller.md`](./references/04-api-controller.md) |
 | **VI** | **Architecture & Partner Integration** | Rule 17 - 19 | [`05-architecture-business.md`](./references/05-architecture-business.md) |
-| **VII** | **Git Workflow & Modern Build** | Rule 20 - 23 | [`06-workflow-git-build.md`](./references/06-workflow-git-build.md) |
+| **VII** | **Build Workflow & Modern C#** | Rule 21 - 23 | [`06-workflow-git-build.md`](./references/06-workflow-git-build.md) |
 | **VIII** | **Design Patterns & Complexity Management** | Rule 24 | [`07-design-patterns.md`](./references/07-design-patterns.md) |
 | **IX** | **UI Components & Accessibility** | Rule 25 - 28 | [`08-ui-accessibility.md`](./references/08-ui-accessibility.md) |
 | **X** | **Database Transactions & ACID Consistency** | Rule 29 | [`09-database-transactions.md`](./references/09-database-transactions.md) |
